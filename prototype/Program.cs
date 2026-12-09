@@ -35,7 +35,7 @@ public class Program
             else
             {
                 int[] newSquare = parseMove(move);
-                chessboard = moveKnight(newSquare, knight);
+                chessboard = moveKnight(chessboard, newSquare, knight);
                 printChessboard(chessboard);
             }
         }
@@ -51,10 +51,27 @@ public class Program
         return [row,col];
     }
 
-    public static int[,] moveKnight(int[] square, Knight knight)
+    public static int[,] moveKnight(int[,] chessboard, int[] square, Knight knight)
     {
         // doing it this way so i can black out already-visited squares later
-        int[,] output = {{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0}};
+        int[,] output = chessboard;
+        if (chessboard[square[0], square[1]] == -1)
+        {
+            Console.WriteLine("Square already visited!");
+            return output;
+        }
+
+        for(int i = 0; i < 8; i++)
+        {
+            for(int j = 0; j < 8; j++)
+            {
+                if(output[i,j] == 1)
+                {
+                    output[i,j] = -1;
+                }
+            }
+        }
+        
         bool valid = knight.move(square);
         if (!valid)
         {
@@ -77,7 +94,7 @@ public class Program
             Console.Write(rows[i] + " ");
             for(int j = 0; j < 8; j++)
             {
-                if(chessboard[i,j] == 0)
+                if(chessboard[i,j] <= 0)
                 {
                     if (squareParity)
                     {

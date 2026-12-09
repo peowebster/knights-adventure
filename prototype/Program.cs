@@ -6,7 +6,8 @@ public class Program
     public static void Main(string[] args)
     {
         int[,] chessboard = {{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0}};
-        chessboard[3,5] = 1;
+        Knight knight = new Knight(3,5);
+        chessboard[knight.getX(), knight.getY()] = 1;
 
         bool quit = false;
         string validrows = "abcdefgh";
@@ -34,7 +35,7 @@ public class Program
             else
             {
                 int[] newSquare = parseMove(move);
-                chessboard = moveKnight(newSquare);
+                chessboard = moveKnight(newSquare, knight);
                 printChessboard(chessboard);
             }
         }
@@ -50,11 +51,17 @@ public class Program
         return [row,col];
     }
 
-    public static int[,] moveKnight(int[] square)
+    public static int[,] moveKnight(int[] square, Knight knight)
     {
         // doing it this way so i can black out already-visited squares later
         int[,] output = {{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0}};
-        output[square[0], square[1]] = 1;
+        bool valid = knight.move(square);
+        if (!valid)
+        {
+            Console.WriteLine("Invalid for this knight, no move made");
+        }
+        
+        output[knight.getX(), knight.getY()] = 1;
         return output;
     }
 

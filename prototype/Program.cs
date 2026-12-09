@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using System.Reflection.Metadata;
+using System.Runtime.CompilerServices;
 using System.Transactions;
 
 public class Program
@@ -10,25 +11,31 @@ public class Program
         chessboard.board[knight.getX(), knight.getY()] = 1;
 
         bool quit = false;
-        string validrows = "abcdefgh";
-        string validcols = "12345678";
 
         printChessboard(chessboard);
         while (!quit)
         {
+            bool valid = true;
+            int yMove;
             Console.Write("Enter Move, or press Q to quit: ");
             string move = Console.ReadLine();
             move = move.ToLower();
+
+            try
+            {
+                yMove = Int32.Parse(move.Substring(1));
+            }
+            catch
+            {
+                yMove = 0;
+                valid = false;
+            }
 
             if (move == "q")
             {
                 break;
             }
-            else if (move.Length != 2)
-            {
-                Console.WriteLine("Invalid move - bad character count.");
-            }
-            else if (!validrows.Contains(move[0]) || !validcols.Contains(move[1]))
+            else if (Convert.ToInt32(move[0]) - 97 >= chessboard.getWidth() || !valid || yMove > chessboard.getHeight())
             {
                 Console.WriteLine("Invalid move - " + move + " is not a legal square");
             }
@@ -43,11 +50,8 @@ public class Program
 
     public static int[] parseMove(string move)
     {
-        string rows = "abcdefgh";
-        string cols = "12345678";
-
-        int row = rows.IndexOf(move[0]);
-        int col = cols.IndexOf(move[1]);
+        int row = Convert.ToInt32(move[0]) - 97;
+        int col = Int32.Parse(move.Substring(1)) - 1;
         return [row,col];
     }
 
@@ -61,9 +65,9 @@ public class Program
             return output;
         }
 
-        for(int i = 0; i < 8; i++)
+        for(int i = 0; i < chessboard.getWidth(); i++)
         {
-            for(int j = 0; j < 8; j++)
+            for(int j = 0; j < chessboard.getHeight(); j++)
             {
                 if(output.board[i,j] == 1)
                 {

@@ -5,9 +5,9 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        int[,] chessboard = {{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0},{0,0,0,0,0,0,0,0}};
+        Chessboard chessboard = new Chessboard(8,8);
         Knight knight = new Knight(3,5);
-        chessboard[knight.getX(), knight.getY()] = 1;
+        chessboard.board[knight.getX(), knight.getY()] = 1;
 
         bool quit = false;
         string validrows = "abcdefgh";
@@ -51,11 +51,11 @@ public class Program
         return [row,col];
     }
 
-    public static int[,] moveKnight(int[,] chessboard, int[] square, Knight knight)
+    public static Chessboard moveKnight(Chessboard chessboard, int[] square, Knight knight)
     {
         // doing it this way so i can black out already-visited squares later
-        int[,] output = chessboard;
-        if (chessboard[square[0], square[1]] == -1)
+        Chessboard output = chessboard;
+        if (chessboard.board[square[0], square[1]] == -1)
         {
             Console.WriteLine("Square already visited!");
             return output;
@@ -65,9 +65,9 @@ public class Program
         {
             for(int j = 0; j < 8; j++)
             {
-                if(output[i,j] == 1)
+                if(output.board[i,j] == 1)
                 {
-                    output[i,j] = -1;
+                    output.board[i,j] = -1;
                 }
             }
         }
@@ -78,43 +78,13 @@ public class Program
             Console.WriteLine("Invalid for this knight, no move made");
         }
         
-        output[knight.getX(), knight.getY()] = 1;
+        output.board[knight.getX(), knight.getY()] = 1;
         return output;
     }
 
-    public static void printChessboard(int[,] chessboard)
+    public static void printChessboard(Chessboard chessboard)
     {
-        bool squareParity = true;
-        string rows = "abcdefgh";
-
         Console.WriteLine("  1 2 3 4 5 6 7 8");
-
-        for(int i = 0; i < 8; i++)
-        {
-            Console.Write(rows[i] + " ");
-            for(int j = 0; j < 8; j++)
-            {
-                if(chessboard[i,j] <= 0)
-                {
-                    if (squareParity)
-                    {
-                        Console.Write("□ "); 
-                        squareParity = false;
-                    }
-                    else
-                    {
-                        Console.Write("■ "); 
-                        squareParity = true;
-                    }
-                }
-                if(chessboard[i,j] == 1)
-                {
-                    Console.Write("♞ ");
-                    squareParity = !squareParity;
-                }
-            }
-            squareParity = !squareParity;
-            Console.Write("\n");
-        }
+        Console.WriteLine(chessboard);
     }
 }
